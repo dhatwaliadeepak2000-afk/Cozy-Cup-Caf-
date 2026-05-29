@@ -1,0 +1,2554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Cup Café | Sip Happiness. Stay Cozy. Premium Coffee Experience</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. ROOT VARIABLES & ARCHITECTURAL TOKENS
+           ========================================================================== */
+        :root {
+            /* Brand Color Palette Tokens */
+            --primary-dark-navy: #0A2350;
+            --secondary-navy: #153A6E;
+            --deep-navy-accent: #081E3D;
+            --amber-gold: #D89A1C;
+            --amber-gold-rgb: 216, 154, 28;
+            --warm-cream: #FFC98A;
+            --light-cream-bg: #FFF8EE;
+            --white: #FFFFFF;
+            --off-white-text: #F5F0E8;
+            
+            /* Structural Grayscale Overlays */
+            --slate-gray: #4A5568;
+            --charcoal: #2D3748;
+            --border-light: rgba(216, 154, 28, 0.15);
+            --border-medium: rgba(216, 154, 28, 0.3);
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.15);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.3), 0 4px 6px -2px rgba(0,0,0,0.2);
+            --shadow-glow: 0 0 20px rgba(216, 154, 28, 0.4);
+
+            /* Typography Scaling */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+            
+            /* Animation Constants */
+            --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-normal: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            --easing-bounce: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            
+            /* Layout Defaults */
+            --navbar-height: 90px;
+            --navbar-scrolled-height: 75px;
+            --border-radius-sm: 4px;
+            --border-radius-md: 8px;
+            --border-radius-lg: 16px;
+            --z-index-nav: 1000;
+            --z-index-modal: 2000;
+        }
+
+        /* ==========================================================================
+           2. GLOBAL CSS RESET & BASE ELEMENT STYLING
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--primary-dark-navy);
+            color: var(--off-white-text);
+            line-height: 1.75;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Selection Overrides */
+        ::-webkit-selection {
+            background-color: var(--amber-gold);
+            color: var(--deep-navy-accent);
+        }
+        ::selection {
+            background-color: var(--amber-gold);
+            color: var(--deep-navy-accent);
+        }
+
+        /* Standardized Scrollbar Systems */
+        ::-webkit-scrollbar {
+            width: 12px;
+            height: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--deep-navy-accent);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary-navy);
+            border: 3px solid var(--deep-navy-accent);
+            border-radius: var(--border-radius-lg);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--amber-gold);
+        }
+
+        /* Semantic Element Normalization */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.25;
+            color: var(--white);
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+            font-weight: 300;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition-normal);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            font-size: inherit;
+            background: transparent;
+            border: none;
+            color: inherit;
+        }
+
+        ul, ol {
+            list-style: none;
+        }
+
+        /* ==========================================================================
+           3. ARCHITECTURAL LAYOUT & UTILITY CLASSES
+           ========================================================================== */
+        .container {
+            width: 100%;
+            max-width: 1320px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+
+        .section-padding {
+            padding: 10rem 0;
+        }
+
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .text-left { text-align: left; }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 5rem auto;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--amber-gold);
+            margin: 1.5rem auto 0 auto;
+            border-radius: var(--border-radius-sm);
+        }
+
+        .section-subtitle {
+            font-size: 1.15rem;
+            color: var(--warm-cream);
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Button Architecture */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            transition: var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-solid {
+            background-color: var(--amber-gold);
+            color: var(--deep-navy-accent);
+            border: 2px solid var(--amber-gold);
+        }
+
+        .btn-solid::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: var(--transition-slow);
+            z-index: -1;
+        }
+
+        .btn-solid:hover::before {
+            left: 100%;
+        }
+
+        .btn-solid:hover {
+            background-color: transparent;
+            color: var(--amber-gold);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--amber-gold);
+            color: var(--amber-gold);
+            background-color: rgba(216, 154, 28, 0.05);
+            box-shadow: 0 0 15px rgba(216, 154, 28, 0.15);
+        }
+
+        /* Animation System Classes */
+        .fade-in-element {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: opacity, transform;
+        }
+
+        .fade-in-element.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           4. STICKY NAVBAR COMPONENT
+           ========================================================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--navbar-height);
+            background-color: var(--primary-dark-navy);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: var(--z-index-nav);
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar.scrolled {
+            height: var(--navbar-scrolled-height);
+            background-color: rgba(10, 35, 80, 0.95);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-lg);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo span {
+            color: var(--amber-gold);
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        .logo-icon-svg {
+            width: 38px;
+            height: 38px;
+            fill: var(--amber-gold);
+            filter: drop-shadow(0 0 4px rgba(216, 154, 28, 0.3));
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            padding: 0.5rem 0;
+            color: var(--off-white-text);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--amber-gold);
+            transition: var(--transition-normal);
+        }
+
+        .nav-link:hover {
+            color: var(--amber-gold);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hamburger Menu Icon */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .nav-toggle span {
+            width: 100%;
+            height: 3px;
+            background-color: var(--white);
+            border-radius: 2px;
+            transition: var(--transition-normal);
+            transform-origin: left center;
+        }
+
+        /* ==========================================================================
+           5. HERO SECTOR & VIRTUAL PARALLAX INTERFACE
+           ========================================================================== */
+        .hero {
+            min-height: 100vh;
+            background: radial-gradient(circle at 75% 30%, var(--secondary-navy) 0%, var(--deep-navy-accent) 75%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding-top: var(--navbar-height);
+            overflow: hidden;
+        }
+
+        /* Geometric Background Art System */
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            top: -10%;
+            right: -5%;
+            background: radial-gradient(circle, rgba(216, 154, 28, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 4rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            line-height: 1.15;
+            margin-bottom: 2rem;
+            color: var(--white);
+        }
+
+        .hero-content h1 span {
+            color: var(--amber-gold);
+            display: block;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .hero-content p {
+            font-size: 1.35rem;
+            color: var(--warm-cream);
+            margin-bottom: 3.5rem;
+            max-width: 620px;
+            font-weight: 300;
+        }
+
+        .hero-cta-wrapper {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .hero-image-frame {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Composite Image Container targeting the exact asset styling */
+        .hero-image-container {
+            position: relative;
+            width: 100%;
+            max-width: 520px;
+            border-radius: 50%;
+            padding: 15px;
+            background: linear-gradient(145deg, var(--amber-gold), transparent 60%);
+            box-shadow: var(--shadow-lg);
+            animation: slowFloat 8s ease-in-out infinite;
+        }
+
+        /* High-fidelity CSS Image Simulation with precise fallback layering */
+        .hero-brand-img {
+            width: 100%;
+            border-radius: 50%;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.7);
+            border: 4px solid var(--primary-dark-navy);
+            background-image: url('https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=1000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            aspect-ratio: 1 / 1;
+        }
+
+        /* Floating decoration nodes */
+        .floating-bean {
+            position: absolute;
+            fill: var(--amber-gold);
+            opacity: 0.3;
+            animation: pulseGlow 4s ease-in-out infinite alternate;
+        }
+        .bean-1 { top: 10%; left: -5%; width: 40px; transform: rotate(35deg); }
+        .bean-2 { bottom: 15%; right: -5%; width: 55px; transform: rotate(-45deg); animation-delay: 1.5s; }
+
+        @keyframes slowFloat {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(3deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1) rotate(0deg); opacity: 0.2; }
+            100% { transform: scale(1.15) rotate(15deg); opacity: 0.5; }
+        }
+
+        /* ==========================================================================
+           6. FEATURED MENU SYSTEM WITH FILTERS & PAYLOAD MODALS
+           ========================================================================== */
+        .menu-section {
+            background-color: var(--primary-dark-navy);
+            position: relative;
+        }
+
+        .menu-filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid var(--border-medium);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            color: var(--off-white-text);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--amber-gold);
+            color: var(--deep-navy-accent);
+            border-color: var(--amber-gold);
+            box-shadow: 0 4px 15px rgba(216, 154, 28, 0.3);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .menu-card {
+            background-color: var(--secondary-navy);
+            border-top: 5px solid var(--amber-gold);
+            border-radius: 0 0 var(--border-radius-md) var(--border-radius-md);
+            overflow: hidden;
+            transition: var(--transition-normal);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+        }
+
+        /* Abstract Premium Gradient Canvas Asset Placeholders */
+        .menu-img-canvas {
+            width: 100%;
+            height: 280px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--deep-navy-accent) 0%, var(--primary-dark-navy) 100%);
+        }
+
+        .menu-canvas-asset {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+            transition: var(--transition-slow);
+        }
+
+        .menu-card:hover .menu-canvas-asset {
+            transform: scale(1.1);
+        }
+
+        /* Contextual inline fallback coloring logic for fallback visual rendering */
+        .asset-latte { background-image: linear-gradient(135deg, rgba(216,154,28,0.4), rgba(10,35,80,0.8)), url('https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=600'); }
+        .asset-cappuccino { background-image: linear-gradient(135deg, rgba(255,201,138,0.3), rgba(8,30,61,0.9)), url('https://images.unsplash.com/photo-1572442388796-11668a67e53d?q=80&w=600'); }
+        .asset-coldbrew { background-image: linear-gradient(135deg, rgba(216,154,28,0.2), rgba(10,35,80,0.9)), url('https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?q=80&w=600'); }
+        .asset-croissant { background-image: linear-gradient(135deg, rgba(216,154,28,0.5), rgba(8,30,61,0.8)), url('https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=600'); }
+        .asset-tart { background-image: linear-gradient(135deg, rgba(255,201,138,0.4), rgba(10,35,80,0.9)), url('https://images.unsplash.com/photo-1519869325930-281384150729?q=80&w=600'); }
+        .asset-nitro { background-image: linear-gradient(135deg, rgba(216,154,28,0.3), rgba(8,30,61,0.9)), url('https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=600'); }
+
+        .menu-card-tag {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: var(--deep-navy-accent);
+            color: var(--amber-gold);
+            padding: 0.4rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 20px;
+            border: 1px solid var(--border-light);
+        }
+
+        .menu-card-body {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .menu-card-body h3 {
+            font-size: 1.75rem;
+            color: var(--white);
+            margin-bottom: 0.75rem;
+        }
+
+        .menu-card-body p {
+            color: var(--warm-cream);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .menu-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1.5rem;
+        }
+
+        .menu-card-price {
+            font-family: var(--font-heading);
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--amber-gold);
+        }
+
+        /* ==========================================================================
+           7. SPLIT LAYOUT ABOUT SECTION & CRAFTED CHRONICLES
+           ========================================================================== */
+        .about-section {
+            background-color: var(--deep-navy-accent);
+            position: relative;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .about-text-block h2 {
+            font-size: 3.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .about-text-block p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: var(--off-white-text);
+            font-weight: 300;
+        }
+
+        /* Structural Tab Sub-Engine inside About */
+        .about-tabs {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.75rem;
+        }
+
+        .about-tab-trigger {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            color: var(--warm-cream);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .about-tab-trigger.active {
+            color: var(--amber-gold);
+        }
+
+        .about-tab-trigger.active::after {
+            content: '';
+            position: absolute;
+            bottom: -13px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--amber-gold);
+        }
+
+        .about-tab-content {
+            margin-top: 2rem;
+            min-height: 120px;
+        }
+
+        .about-tab-pane {
+            display: none;
+            animation: paneFade 0.4s ease forwards;
+        }
+
+        .about-tab-pane.active {
+            display: block;
+        }
+
+        @keyframes paneFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Premium Right Box Component Display */
+        .about-decorative-frame {
+            position: relative;
+        }
+
+        .about-quote-card {
+            border: 3px solid var(--amber-gold);
+            padding: 4.5rem 3.5rem;
+            border-radius: var(--border-radius-md);
+            background-color: rgba(21, 58, 110, 0.2);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-quote-card::before {
+            content: '“';
+            position: absolute;
+            font-family: var(--font-heading);
+            font-size: 10rem;
+            color: var(--amber-gold);
+            opacity: 0.08;
+            top: -2rem;
+            left: 1rem;
+            line-height: 1;
+        }
+
+        .about-quote-card p {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-style: italic;
+            color: var(--white);
+            line-height: 1.5;
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+        .about-card-shadow-box {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 100%;
+            height: 100%;
+            border-radius: var(--border-radius-md);
+            background-color: var(--secondary-navy);
+            z-index: 1;
+        }
+
+        /* ==========================================================================
+           8. SPECIALTIES / WHY US — LIGHT DESIGN COMPONENT
+           ========================================================================== */
+        .specialties-section {
+            background-color: var(--light-cream-bg);
+            color: var(--primary-dark-navy);
+        }
+
+        .specialties-section .section-title {
+            color: var(--primary-dark-navy);
+        }
+
+        .specialties-section .section-subtitle {
+            color: var(--secondary-navy);
+        }
+
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.5rem;
+        }
+
+        .specialty-card {
+            background-color: var(--white);
+            padding: 4rem 2.5rem;
+            border-radius: var(--border-radius-md);
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(10, 35, 80, 0.06);
+            transition: var(--transition-normal);
+            border: 1px solid rgba(216, 154, 28, 0.1);
+            position: relative;
+        }
+
+        .specialty-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(10, 35, 80, 0.15);
+            border-color: var(--amber-gold);
+        }
+
+        .specialty-icon-container {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(216, 154, 28, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2.5rem auto;
+            transition: var(--transition-normal);
+        }
+
+        .specialty-card:hover .specialty-icon-container {
+            background-color: var(--amber-gold);
+        }
+
+        .specialty-icon-svg {
+            width: 38px;
+            height: 38px;
+            fill: var(--amber-gold);
+            transition: var(--transition-normal);
+        }
+
+        .specialty-card:hover .specialty-icon-svg {
+            fill: var(--deep-navy-accent);
+        }
+
+        .specialty-card h3 {
+            font-size: 1.45rem;
+            color: var(--primary-dark-navy);
+            margin-bottom: 1rem;
+        }
+
+        .specialty-card p {
+            font-size: 0.95rem;
+            color: var(--slate-gray);
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* ==========================================================================
+           9. GALLERY STRIP INTERACTIVE MATRIX
+           ========================================================================== */
+        .gallery-section {
+            padding: 6rem 0;
+            background-color: var(--deep-navy-accent);
+            position: relative;
+        }
+
+        .gallery-carousel-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .gallery-strip-container {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            padding: 2rem 0;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+        }
+
+        .gallery-strip-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .gallery-item-node {
+            flex: 0 0 360px;
+            height: 360px;
+            border-radius: var(--border-radius-md);
+            scroll-snap-align: start;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Abstract Gradient Multi-styling targeting unique visual positions */
+        .g-node-1 { background-image: linear-gradient(to top, rgba(8,30,61,0.9), transparent), url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=600'); }
+        .g-node-2 { background-image: linear-gradient(to top, rgba(8,30,61,0.9), transparent), url('https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=600'); }
+        .g-node-3 { background-image: linear-gradient(to top, rgba(8,30,61,0.9), transparent), url('https://images.unsplash.com/photo-1498804103079-a6351b050096?q=80&w=600'); }
+        .g-node-4 { background-image: linear-gradient(to top, rgba(8,30,61,0.9), transparent), url('https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=600'); }
+        .g-node-5 { background-image: linear-gradient(to top, rgba(8,30,61,0.9), transparent), url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=600'); }
+
+        .gallery-item-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 35, 80, 0.4);
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: flex-end;
+            padding: 2.5rem;
+            z-index: 2;
+        }
+
+        .gallery-item-node:hover .gallery-item-overlay {
+            background-color: rgba(8, 30, 61, 0.85);
+        }
+
+        .gallery-item-meta {
+            transform: translateY(15px);
+            transition: var(--transition-normal);
+            opacity: 0.85;
+        }
+
+        .gallery-item-node:hover .gallery-item-meta {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .gallery-item-meta span {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--white);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-item-meta p {
+            color: var(--amber-gold);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0;
+        }
+
+        /* Nav controls for accessibility design */
+        .gallery-controls-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--secondary-navy);
+            cursor: pointer;
+            transition: var(--transition-normal);
+        }
+
+        .gallery-dot.active {
+            background-color: var(--amber-gold);
+            transform: scale(1.2);
+        }
+
+        /* ==========================================================================
+           10. TESTIMONIAL SYSTEM WITH VISUAL FEEDBACK MOCK ARCHITECTURE
+           ========================================================================== */
+        .testimonials-section {
+            background-color: var(--primary-dark-navy);
+            position: relative;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .testimonial-card {
+            background-color: var(--secondary-navy);
+            padding: 4rem 3rem;
+            border-radius: var(--border-radius-md);
+            position: relative;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .testimonial-quote-symbol {
+            font-family: var(--font-heading);
+            font-size: 6rem;
+            color: var(--amber-gold);
+            line-height: 1;
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            opacity: 0.25;
+            pointer-events: none;
+        }
+
+        .testimonial-card p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--white);
+            position: relative;
+            z-index: 2;
+            font-style: italic;
+            margin-bottom: 2.5rem;
+        }
+
+        .testimonial-profile {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .testimonial-avatar-placeholder {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background-color: var(--deep-navy-accent);
+            border: 2px solid var(--amber-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--amber-gold);
+        }
+
+        .testimonial-meta-data h4 {
+            font-size: 1.15rem;
+            color: var(--warm-cream);
+            margin-bottom: 0.25rem;
+        }
+
+        .testimonial-meta-data span {
+            font-size: 0.8rem;
+            color: var(--off-white-text);
+            opacity: 0.7;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ==========================================================================
+           11. CONTACT FLUID COUPLING & RESERVATION ENGINE INTERFACE
+           ========================================================================== */
+        .contact-section {
+            background-color: var(--deep-navy-accent);
+            position: relative;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 6rem;
+        }
+
+        .contact-panel-info h2 {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-channels-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .contact-channel-node {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .contact-node-icon-box {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(216, 154, 28, 0.1);
+            border-radius: var(--border-radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1px solid var(--border-light);
+        }
+
+        .contact-node-icon-box svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--amber-gold);
+        }
+
+        .contact-node-text h4 {
+            font-size: 1.25rem;
+            color: var(--warm-cream);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-node-text p {
+            color: var(--off-white-text);
+            margin-bottom: 0;
+            font-size: 1rem;
+        }
+
+        /* Production Quality Interaction Form */
+        .contact-panel-form {
+            background-color: var(--secondary-navy);
+            padding: 4rem;
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .contact-panel-form h2 {
+            font-size: 2.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .form-row-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-component-group {
+            margin-bottom: 1.75rem;
+            position: relative;
+        }
+
+        .form-input-element {
+            width: 100%;
+            padding: 1.1rem 1.25rem;
+            background-color: var(--primary-dark-navy);
+            border: 1px solid rgba(216, 154, 28, 0.2);
+            border-radius: var(--border-radius-sm);
+            color: var(--white);
+            font-size: 0.95rem;
+            transition: var(--transition-normal);
+        }
+
+        .form-input-element:focus {
+            border-color: var(--amber-gold);
+            box-shadow: 0 0 12px rgba(216, 154, 28, 0.2);
+            background-color: var(--deep-navy-accent);
+        }
+
+        textarea.form-input-element {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        /* Validation feedback nodes styling elements */
+        .form-validation-error {
+            font-size: 0.8rem;
+            color: #E53E3E;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        /* ==========================================================================
+           12. PRODUCTION CORE RESERVATION ENGINE MODULE Additions
+           ========================================================================== */
+        .reservation-cta-strip {
+            background: linear-gradient(90deg, var(--secondary-navy), var(--deep-navy-accent));
+            border-y: 1px solid var(--border-light);
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .reservation-flex-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .reservation-title-wrap h3 {
+            font-size: 2.25rem;
+            margin-bottom: 0.5rem;
+            text-align: left;
+        }
+        .reservation-title-wrap p {
+            color: var(--warm-cream);
+            margin-bottom: 0;
+            text-align: left;
+        }
+
+        /* ==========================================================================
+           13. HIGH REFINEMENT ENTERPRISE MODAL (MENU DETAILS & RESERVATION FLUIDS)
+           ========================================================================== */
+        .app-overlay-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(8, 30, 61, 0.85);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            z-index: var(--z-index-modal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-normal);
+            padding: 2rem;
+        }
+
+        .app-overlay-modal.modal-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-window-frame {
+            background-color: var(--secondary-navy);
+            width: 100%;
+            max-width: 650px;
+            border-radius: var(--border-radius-md);
+            border: 2px solid var(--amber-gold);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: var(--transition-normal);
+            position: relative;
+        }
+
+        .app-overlay-modal.modal-open .modal-window-frame {
+            transform: scale(1);
+        }
+
+        .modal-header-panel {
+            background-color: var(--primary-dark-navy);
+            padding: 2rem;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header-panel h3 {
+            font-size: 1.85rem;
+            color: var(--white);
+        }
+
+        .modal-close-trigger {
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--deep-navy-accent);
+            border-radius: 50%;
+            transition: var(--transition-normal);
+        }
+
+        .modal-close-trigger:hover {
+            background-color: var(--amber-gold);
+        }
+
+        .modal-close-trigger svg {
+            width: 14px;
+            height: 14px;
+            fill: var(--white);
+        }
+        .modal-close-trigger:hover svg {
+            fill: var(--deep-navy-accent);
+        }
+
+        .modal-scroll-body {
+            padding: 3rem;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        /* Reservation Modal Specific Internal Layout Layouts */
+        .reservation-form-matrix {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* ==========================================================================
+           14. HIGHLY REFINED CENTRIC FOOTER ARCHITECTURE
+           ========================================================================== */
+        .footer {
+            background-color: var(--deep-navy-accent);
+            padding: 6rem 0 3rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+
+        .footer-top-grid {
+            display: grid;
+            grid-template-columns: 1.51fr 0.8fr 0.8fr 0.9fr;
+            gap: 4rem;
+            margin-bottom: 5rem;
+        }
+
+        .footer-brand-column p {
+            margin-top: 1.5rem;
+            color: var(--off-white-text);
+            opacity: 0.8;
+            font-size: 0.95rem;
+            max-width: 320px;
+        }
+
+        .footer-column-heading {
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--white);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .footer-column-heading::after {
+            content: '';
+            display: block;
+            width: 35px;
+            height: 2px;
+            background-color: var(--amber-gold);
+            margin-top: 0.75rem;
+        }
+
+        .footer-links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-nav-link {
+            font-size: 0.95rem;
+            color: var(--off-white-text);
+            opacity: 0.75;
+        }
+
+        .footer-nav-link:hover {
+            color: var(--amber-gold);
+            opacity: 1;
+            padding-left: 5px;
+        }
+
+        .social-media-strip {
+            display: flex;
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-node-anchor {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: var(--secondary-navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-light);
+            transition: var(--transition-normal);
+        }
+
+        .social-node-anchor svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--white);
+            transition: var(--transition-normal);
+        }
+
+        .social-node-anchor:hover {
+            background-color: var(--amber-gold);
+            transform: translateY(-4px);
+            box-shadow: 0 5px 15px rgba(216, 154, 28, 0.3);
+        }
+
+        .social-node-anchor:hover svg {
+            fill: var(--deep-navy-accent);
+        }
+
+        .footer-bottom-bar {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .footer-bottom-bar p {
+            font-size: 0.85rem;
+            color: var(--off-white-text);
+            opacity: 0.5;
+            margin-bottom: 0;
+        }
+
+        .footer-legal-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-legal-link {
+            font-size: 0.85rem;
+            color: var(--off-white-text);
+            opacity: 0.5;
+        }
+
+        .footer-legal-link:hover {
+            color: var(--amber-gold);
+            opacity: 1;
+        }
+
+        /* ==========================================================================
+           15. COMPREHENSIVE RESPONSIVE ENGINEERING MEDIA QUERY MATRIX
+           ========================================================================== */
+        @media (max-width: 1200px) {
+            html { font-size: 15px; }
+            .hero-content h1 { font-size: 4.25rem; }
+            .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; }
+            .footer-top-grid { grid-template-columns: repeat(2, 1fr); gap: 3.5rem; }
+        }
+
+        @media (max-width: 992px) {
+            .section-padding { padding: 7rem 0; }
+            .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 3.5rem; }
+            .hero-content p { margin-left: auto; margin-right: auto; }
+            .hero-cta-wrapper { justify-content: center; }
+            .about-grid { grid-template-columns: 1fr; gap: 4rem; }
+            .about-decorative-frame { max-width: 550px; margin: 0 auto; width: 100%; }
+            .specialties-grid { grid-template-columns: repeat(2, 1fr); }
+            .contact-grid { grid-template-columns: 1fr; gap: 4rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle { display: flex; }
+            
+            .nav-menu {
+                position: fixed;
+                top: var(--navbar-height);
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - var(--navbar-height));
+                background-color: rgba(10, 35, 80, 0.98);
+                -webkit-backdrop-filter: blur(15px);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                justify-content: flex-start;
+                padding: 4rem 2rem;
+                gap: 3rem;
+                transition: var(--transition-normal);
+                border-top: 1px solid var(--border-light);
+                overflow-y: auto;
+            }
+
+            .navbar.scrolled .nav-menu {
+                top: var(--navbar-scrolled-height);
+                height: calc(100vh - var(--navbar-scrolled-height));
+            }
+
+            .nav-menu.mobile-active {
+                left: 0;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 2.5rem;
+                width: 100%;
+            }
+
+            .nav-link {
+                font-size: 1.25rem;
+            }
+
+            .menu-grid, .testimonials-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+            .form-row-split { grid-template-columns: 1fr; gap: 0; }
+            .contact-panel-form { padding: 2.5rem; }
+            .reservation-flex-box { flex-direction: column; text-align: center; }
+            .reservation-title-wrap h3, .reservation-title-wrap p { text-align: center; }
+        }
+
+        @media (max-width: 576px) {
+            html { font-size: 14px; }
+            .hero-content h1 { font-size: 3.25rem; }
+            .specialties-grid { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; }
+            .footer-top-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .footer-bottom-bar { flex-direction: column; text-align: center; }
+            .footer-legal-links { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" role="navigation" aria-label="Main Infrastructure Navigation">
+        <div class="container nav-container">
+            <a href="#" class="logo" aria-label="Cozy Cup Café Home Identity Link">
+                <svg class="logo-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 21h18v-2H2v2M20 8h-2V5h2v3M4 19h12v-4H4v4m0-6h12V9H4v4m0-6h12V5H4v4m16-2a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3h-2v2h2a5 5 0 0 0 5-5v-3a5 5 0 0 0-5-5h-2v2h2z"/>
+                </svg>
+                Cozy Cup <span>Café</span>
+            </a>
+            
+            <div class="nav-toggle" id="menuToggleHub" aria-expanded="false" aria-label="Toggle Core Mobile Access Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="nav-menu" id="navigationMenuHub">
+                <ul class="nav-links">
+                    <li class="nav-item"><a href="#menu" class="nav-link">Menu</a></li>
+                    <li class="nav-item"><a href="#about" class="nav-link">About Us</a></li>
+                    <li class="nav-item"><a href="#specialties" class="nav-link">Specialties</a></li>
+                    <li class="nav-item"><a href="#gallery" class="nav-link">Gallery</a></li>
+                    <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <button class="btn btn-solid open-reservation-trigger" style="padding: 0.75rem 1.75rem; font-size: 0.85rem;">Order Now</button>
+            </div>
+        </div>
+    </nav>
+
+
+    <header class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="section-subtitle" style="margin-bottom: 1rem; display: block;">The Ultimate Coffee Experience</span>
+                <h1>Sip Happiness. <br><span>Stay Cozy.</span></h1>
+                <p>Step inside our world of masterfully curated roasts, luxurious velvet microfoams, and sophisticated architectural warmth tailored to elevate your daily coffee ritual.</p>
+                <div class="hero-cta-wrapper">
+                    <a href="#menu" class="btn btn-solid">Explore Menu</a>
+                    <a href="#about" class="btn btn-outline">Our Story</a>
+                </div>
+            </div>
+            
+            <div class="hero-image-frame">
+                <svg class="floating-bean bean-1" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.66 0 3-1.34 3 3v.17c1.24.64 2 1.94 2 3.39 0 1.56-.87 2.92-2.1 3.53z"/></svg>
+                <svg class="floating-bean bean-2" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.66 0 3-1.34 3 3v.17c1.24.64 2 1.94 2 3.39 0 1.56-.87 2.92-2.1 3.53z"/></svg>
+                
+                <div class="hero-image-container">
+                    <div class="hero-brand-img" id="heroVisualParallaxNode"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <section id="menu" class="menu-section section-padding">
+        <div class="container">
+            <div class="section-header fade-in-element">
+                <span class="section-subtitle">Our Offerings</span>
+                <h2 class="section-title">The Seasonal Featured Menu</h2>
+                <p>Every beverage is precision-measured, freshly ground upon ordering, and calibrated by master baristas to achieve optimal extraction flavor depth.</p>
+            </div>
+
+            <div class="menu-filter-bar fade-in-element">
+                <button class="filter-btn active" data-target-filter="all">All Specialties</button>
+                <button class="filter-btn" data-target-filter="espresso">Espresso Craft</button>
+                <button class="filter-btn" data-target-filter="cold">Cold Extraction</button>
+                <button class="filter-btn" data-target-filter="bakery">Artisanal Bakery</button>
+            </div>
+
+            <div class="menu-grid" id="interactiveMenuGridNode">
+                <div class="menu-card fade-in-element" data-product-category="espresso">
+                    <div class="menu-img-canvas">
+                        <div class="menu-canvas-asset asset-latte"></div>
+                        <span class="menu-card-tag">Signature</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <h3>Signature Latte</h3>
+                        <p>Our award-winning premium espresso blend pulled exquisitely over an organic velvet microfoam canvas with real Madagascar vanilla infusion.</p>
+                        <div class="menu-card-footer">
+                            <span class="menu-card-price">$5.50</span>
+                            <button class="btn btn-outline detail-modal-trigger" data-item-id="prod_latte" style="padding: 0.5rem 1.25rem; font-size: 0.8rem;">Specs</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in-element" data-product-category="espresso">
+                    <div class="menu-img-canvas">
+                        <div class="menu-canvas-asset asset-cappuccino"></div>
+                        <span class="menu-card-tag">Classic</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <h3>Hazelnut Cappuccino</h3>
+                        <p>Rich single-origin espresso unified smoothly with deeply roasted Oregon hazelnut emulsion and finished with pristine dense frothy peaks.</p>
+                        <div class="menu-card-footer">
+                            <span class="menu-card-price">$5.75</span>
+                            <button class="btn btn-outline detail-modal-trigger" data-item-id="prod_cap" style="padding: 0.5rem 1.25rem; font-size: 0.8rem;">Specs</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in-element" data-product-category="cold">
+                    <div class="menu-img-canvas">
+                        <div class="menu-canvas-asset asset-coldbrew"></div>
+                        <span class="menu-card-tag">Artisanal</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <h3>Cold Brew Supreme</h3>
+                        <p>Slow cold extraction continuous for 20 hours through custom Kyoto glass towers, yielding zero acidity and robust chocolate tasting notes.</p>
+                        <div class="menu-card-footer">
+                            <span class="menu-card-price">$6.25</span>
+                            <button class="btn btn-outline detail-modal-trigger" data-item-id="prod_brew" style="padding: 0.5rem 1.25rem; font-size: 0.8rem;">Specs</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in-element" data-product-category="bakery">
+                    <div class="menu-img-canvas">
+                        <div class="menu-canvas-asset asset-croissant"></div>
+                        <span class="menu-card-tag">Fresh Daily</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <h3>Flaky Butter Croissant</h3>
+                        <p>Authentic French laminated pastry built with 84% churned Normandy butter, hand-rolled and baked to golden crispy perfection every morning.</p>
+                        <div class="menu-card-footer">
+                            <span class="menu-card-price">$4.50</span>
+                            <button class="btn btn-outline detail-modal-trigger" data-item-id="prod_crois" style="padding: 0.5rem 1.25rem; font-size: 0.8rem;">Specs</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in-element" data-product-category="bakery">
+                    <div class="menu-img-canvas">
+                        <div class="menu-canvas-asset asset-tart"></div>
+                        <span class="menu-card-tag">Delicacy</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <h3>Meyer Lemon Tart</h3>
+                        <p>Crispy sweet sable crust shell filled to capacity with velvety sharp organic lemon curd and delicate fire-torched Swiss meringue kisses.</p>
+                        <div class="menu-card-footer">
+                            <span class="menu-card-price">$6.50</span>
+                            <button class="btn btn-outline detail-modal-trigger" data-item-id="prod_tart" style="padding: 0.5rem 1.25rem; font-size: 0.8rem;">Specs</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in-element" data-product-category="cold">
+                    <div class="menu-img-canvas">
+                        <div class="menu-canvas-asset asset-nitro"></div>
+                        <span class="menu-card-tag">Signature</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <h3>Nitro Velvet Draught</h3>
+                        <p>Our custom cold brew charged fully with high-pressure nitrogen gas to produce an ultra-creamy, cascading stout-like head profile.</p>
+                        <div class="menu-card-footer">
+                            <span class="menu-card-price">$6.75</span>
+                            <button class="btn btn-outline detail-modal-trigger" data-item-id="prod_nitro" style="padding: 0.5rem 1.25rem; font-size: 0.8rem;">Specs</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="about" class="about-section section-padding">
+        <div class="container about-grid">
+            <div class="about-text-block fade-in-element">
+                <span class="section-subtitle">Discover Cozy Cup</span>
+                <h2>Crafting Unforgettable Moments, One Single Drip At A Time</h2>
+                <p>Established inside an architectural brick warehouse refinery, Cozy Cup Café represents the cross-section of deep scientific precision engineering and rustic hospitality warmth.</p>
+                
+                <div class="about-tabs">
+                    <div class="about-tab-trigger active" data-tab-target="our-beans">Sourcing Ethos</div>
+                    <div class="about-tab-trigger" data-tab-target="our-roast">The Roastery Process</div>
+                    <div class="about-tab-trigger" data-tab-target="our-philosophy">Our Design Space</div>
+                </div>
+
+                <div class="about-tab-content">
+                    <div class="about-tab-pane active" id="our-beans">
+                        <p>We work exclusively within direct-trade frameworks, funding agricultural micro-loans across Ethiopia, Colombia, and Sumatra. By cutting out speculative brokers, we secure the top 1% specialty Arabica coffee crops while reinforcing fair-wage operations across global farms.</p>
+                    </div>
+                    <div class="about-tab-pane" id="our-roast">
+                        <p>Our custom Diedrich gas-recirculating roasters operate under high-precision custom thermal logging systems. We roast dynamically in small 12-kilogram batches, monitoring moisture loss down to the milligram to target exact chemical sugar caramelization points.</p>
+                    </div>
+                    <div class="about-tab-pane" id="our-philosophy">
+                        <p>Our environment is purposefully constructed to counter modern industrial noise. Featuring soundproofing insulation buffers, acoustic warm natural cedar woodworking, and ergonomic seating partitions, it is balanced for spatial decompression.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-decorative-frame fade-in-element">
+                <div class="about-quote-card">
+                    <p>"Every cup is a moment of warmth crafted just for you."</p>
+                </div>
+                <div class="about-card-shadow-box"></div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="specialties" class="specialties-section section-padding">
+        <div class="container">
+            <div class="section-header fade-in-element">
+                <span class="section-subtitle">Excellence Guaranteed</span>
+                <h2 class="section-title">Uncompromising Quality Standards</h2>
+                <p>We approach hospitality with specialized, metrics-driven methodology, ensuring your sensory experience matches our technical excellence.</p>
+            </div>
+
+            <div class="specialties-grid">
+                <div class="specialty-card fade-in-element">
+                    <div class="specialty-icon-container">
+                        <svg class="specialty-icon-svg" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+                        </svg>
+                    </div>
+                    <h3>Premium Beans</h3>
+                    <p>Ethically managed direct-trade micro-lots, fully traceable back to the volcanic soil plots of origin.</p>
+                </div>
+
+                <div class="specialty-card fade-in-element">
+                    <div class="specialty-icon-container">
+                        <svg class="specialty-icon-svg" viewBox="0 0 24 24">
+                            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.88L11 12.43V7h1.5v4.88l3.7 2.21-.71 1.21z"/>
+                        </svg>
+                    </div>
+                    <h3>Handcrafted Daily</h3>
+                    <p>Barometric espresso calibration checks administered three times every day to adjust for relative ambient humidity shifts.</p>
+                </div>
+
+                <div class="specialty-card fade-in-element">
+                    <div class="specialty-icon-container">
+                        <svg class="specialty-icon-svg" viewBox="0 0 24 24">
+                            <path d="M12 3L2 12h3v8h14v-8h3L12 3zm0 13c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"/>
+                        </svg>
+                    </div>
+                    <h3>Cozy Ambience</h3>
+                    <p>Sophisticated multi-zone noise masking filters accompanied by plush lounge armchairs and crackling brick fireplaces.</p>
+                </div>
+
+                <div class="specialty-card fade-in-element">
+                    <div class="specialty-icon-container">
+                        <svg class="specialty-icon-svg" viewBox="0 0 24 24">
+                            <path d="M20 8H4V6h16v2zm-2 9H6v-2h12v2zm4-13H2v2h20V4zM2 18h20v2H2v-2z"/>
+                        </svg>
+                    </div>
+                    <h3>Fast Delivery</h3>
+                    <p>Double-insulated thermal pressure canisters ensuring structural espresso crema integrity up to destination unboxing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <div class="section-header fade-in-element" style="margin-bottom: 2rem;">
+                <span class="section-subtitle">Visual Snapshots</span>
+                <h2 class="section-title">Inside Cozy Cup</h2>
+            </div>
+        </div>
+
+        <div class="gallery-carousel-wrapper">
+            <div class="gallery-strip-container" id="interactiveGalleryStripNode">
+                <div class="gallery-item-node g-node-1">
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-item-meta">
+                            <span>Latte Art Masterclass</span>
+                            <p>Pouring Mechanics</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item-node g-node-2">
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-item-meta">
+                            <span>Fresh Croissants</span>
+                            <p>Daily Viennoiserie</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item-node g-node-3">
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-item-meta">
+                            <span>The Roastery Cellar</span>
+                            <p>Precision Operations</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item-node g-node-4">
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-item-meta">
+                            <span>Cold Brew Alchemy</span>
+                            <p>Drip Extraction Tower</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item-node g-node-5">
+                    <div class="gallery-item-overlay">
+                        <div class="gallery-item-meta">
+                            <span>Conscious Packaging</span>
+                            <p>Recyclable Engineering</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="gallery-controls-indicator" id="galleryDotControlsHub">
+                </div>
+        </div>
+    </section>
+
+
+    <section class="testimonials-section section-padding">
+        <div class="container">
+            <div class="section-header fade-in-element">
+                <span class="section-subtitle">Patron Verified Feedback</span>
+                <h2 class="section-title">What Our Guests Are Saying</h2>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in-element">
+                    <span class="testimonial-quote-symbol">“</span>
+                    <p>The Signature Latte completely redefines smooth. The balance of acidity and sweetness is exceptional. This space has quickly become my daily work haven.</p>
+                    <div class="testimonial-profile">
+                        <div class="testimonial-avatar-placeholder">ER</div>
+                        <div class="testimonial-meta-data">
+                            <h4>Elena Rostova</h4>
+                            <span>Senior Systems Engineer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-in-element">
+                    <span class="testimonial-quote-symbol">“</span>
+                    <p>Cozy Cup isn't just selling coffee; they're providing a profound sensory ritual. The customer service matches the perfection of the roasted beans.</p>
+                    <div class="testimonial-profile">
+                        <div class="testimonial-avatar-placeholder">MV</div>
+                        <div class="testimonial-meta-data">
+                            <h4>Marcus Vance</h4>
+                            <span>Fine Art Appraiser</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-in-element">
+                    <span class="testimonial-quote-symbol">“</span>
+                    <p>Absolutely stunning interior with matchless espresso quality. Their cold brew drinks taste remarkably like rich chocolate molasses. Highly recommended!</p>
+                    <div class="testimonial-profile">
+                        <div class="testimonial-avatar-placeholder">SS</div>
+                        <div class="testimonial-meta-data">
+                            <h4>Sophia Sterling</h4>
+                            <span>Architectural Designer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="reservation-cta-strip">
+        <div class="container reservation-flex-box">
+            <div class="reservation-title-wrap">
+                <h3>Planning a Visit or Remote Work Session?</h3>
+                <p>Secure a quiet, premium dynamic desk hub partition or library room zone instantly.</p>
+            </div>
+            <button class="btn btn-solid open-reservation-trigger">Reserve Table Space</button>
+        </div>
+    </div>
+
+
+    <section id="contact" class="contact-section section-padding">
+        <div class="container contact-grid">
+            <div class="contact-panel-info fade-in-element">
+                <span class="section-subtitle">Reach Out</span>
+                <h2>Visit Our Space / Get In Touch</h2>
+                <p>Have collaborative questions, wholesale sourcing inquiries, or specialized event production requests? Drop our physical storefront a diagnostic message line.</p>
+                
+                <div class="contact-channels-list">
+                    <div class="contact-channel-node">
+                        <div class="contact-node-icon-box">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        </div>
+                        <div class="contact-node-text">
+                            <h4>Location Headquarters</h4>
+                            <p>412 Velvet Roast Lane, Suite 100, Metropolis, NY 10001</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-channel-node">
+                        <div class="contact-node-icon-box">
+                            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        </div>
+                        <div class="contact-node-text">
+                            <h4>Direct Communications</h4>
+                            <p>hello@cozycupcafe.com <br>+1 (555) 234-7689</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-channel-node">
+                        <div class="contact-node-icon-box">
+                            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.88L11 12.43V7h1.5v4.88l3.7 2.21-.71 1.21z"/></svg>
+                        </div>
+                        <div class="contact-node-text">
+                            <h4>Hours of Comfort</h4>
+                            <p>Monday - Friday: 6:00 AM - 8:00 PM <br>Saturday - Sunday: 7:00 AM - 9:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-panel-form fade-in-element">
+                <h2>Drop a Note</h2>
+                <form id="productionEnterpriseContactForm" novalidate>
+                    <div class="form-row-split">
+                        <div class="form-component-group">
+                            <input type="text" id="contact_name_field" class="form-input-element" placeholder="Your Full Name">
+                            <div class="form-validation-error" id="error_contact_name">Please input a valid alphabetic name.</div>
+                        </div>
+                        <div class="form-component-group">
+                            <input type="email" id="contact_email_field" class="form-input-element" placeholder="Your Email Address">
+                            <div class="form-validation-error" id="error_contact_email">Please input a fully certified email address syntax.</div>
+                        </div>
+                    </div>
+                    <div class="form-component-group">
+                        <select id="contact_subject_field" class="form-input-element">
+                            <option value="general">General Lounge Inquiry</option>
+                            <option value="wholesale">B2B Bean Sourcing Sourcing</option>
+                            <option value="reservation">Event Coordination Reservation</option>
+                        </select>
+                    </div>
+                    <div class="form-component-group">
+                        <textarea id="contact_msg_field" class="form-input-element" placeholder="Provide full explicit diagnostic notes on your inquiry details..."></textarea>
+                        <div class="form-validation-error" id="error_contact_msg">Inquiry text must exceed a minimum threshold length of 15 tokens.</div>
+                    </div>
+                    <button type="submit" class="btn btn-solid" style="width: 100%;">Transmit Payload Securely</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="app-overlay-modal" id="productSpecificationOverlayModal">
+        <div class="modal-window-frame">
+            <div class="modal-header-panel">
+                <h3 id="specModalTitleNode">Product Analytics</h3>
+                <div class="modal-close-trigger" id="closeSpecModalTrigger">
+                    <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </div>
+            </div>
+            <div class="modal-scroll-body" id="specModalDynamicBodyContent">
+                </div>
+        </div>
+    </div>
+
+    <div class="app-overlay-modal" id="tableReservationEngineOverlayModal">
+        <div class="modal-window-frame">
+            <div class="modal-header-panel">
+                <h3>Reserve Space</h3>
+                <div class="modal-close-trigger" id="closeReservationModalTrigger">
+                    <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </div>
+            </div>
+            <div class="modal-scroll-body">
+                <form class="reservation-form-matrix" id="liveSpatialReservationSubmissionForm" novalidate>
+                    <div class="form-component-group">
+                        <label style="display:block; margin-bottom:0.5rem; font-size:0.85rem; text-transform:uppercase; color:var(--warm-cream);">Select Space Classification</label>
+                        <select id="res_zone_classification" class="form-input-element">
+                            <option value="fireplace">Fireplace Library Zone Lounge (Quiet)</option>
+                            <option value="window">Panoramic Glass Grid Workstation (High Lighting)</option>
+                            <option value="bar">Barista Bar Interface Counter</option>
+                            <option value="conference">Collaborative Glass Media Room (Private Booking)</option>
+                        </select>
+                    </div>
+                    <div class="form-row-split">
+                        <div class="form-component-group">
+                            <label style="display:block; margin-bottom:0.5rem; font-size:0.85rem; text-transform:uppercase; color:var(--warm-cream);">Target Calendar Date</label>
+                            <input type="date" id="res_target_calendar_date" class="form-input-element">
+                            <div class="form-validation-error" id="error_res_date">Reservations require minimum advance booking horizons.</div>
+                        </div>
+                        <div class="form-component-group">
+                            <label style="display:block; margin-bottom:0.5rem; font-size:0.85rem; text-transform:uppercase; color:var(--warm-cream);">Operating Time Band Window</label>
+                            <select id="res_target_time_window" class="form-input-element">
+                                <option value="morning_1">07:00 AM - 10:00 AM</option>
+                                <option value="morning_2">10:00 AM - 01:00 PM</option>
+                                <option value="afternoon_1">01:00 PM - 04:00 PM</option>
+                                <option value="evening_1">04:00 PM - 07:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-component-group">
+                        <label style="display:block; margin-bottom:0.5rem; font-size:0.85rem; text-transform:uppercase; color:var(--warm-cream);">Patron Headcount Inventory Allocation</label>
+                        <input type="number" id="res_headcount_inventory" class="form-input-element" min="1" max="12" value="1">
+                        <div class="form-validation-error" id="error_res_headcount">Group counts bounded between 1 and 12 units.</div>
+                    </div>
+                    <button type="submit" class="btn btn-solid" style="width: 100%; margin-top:1rem;">Commit Spatial Reservation</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-top-grid">
+                <div class="footer-brand-column">
+                    <a href="#" class="logo">
+                        <svg class="logo-icon-svg" viewBox="0 0 24 24">
+                            <path d="M2 21h18v-2H2v2M20 8h-2V5h2v3M4 19h12v-4H4v4m0-6h12V9H4v4m0-6h12V5H4v4m16-2a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3h-2v2h2a5 5 0 0 0 5-5v-3a5 5 0 0 0-5-5h-2v2h2z"/>
+                        </svg>
+                        Cozy Cup <span>Café</span>
+                    </a>
+                    <p>Sip Happiness. Stay Cozy. Cultivating exceptional micro-lot hospitality atmospheres since inception across historical manufacturing warehouse environments.</p>
+                    <div class="social-media-strip">
+                        <a href="#" class="social-node-anchor" aria-label="Access Cozy Cup Café Corporate Instagram Feed">
+                            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                        </a>
+                        <a href="#" class="social-node-anchor" aria-label="Access Cozy Cup Café Corporate Facebook Feed">
+                            <svg viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                        </a>
+                        <a href="#" class="social-node-anchor" aria-label="Access Cozy Cup Café Corporate Twitter Channel">
+                            <svg viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer-column-heading">Navigation</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="#menu" class="footer-nav-link">Menu Offerings</a></li>
+                        <li><a href="#about" class="footer-nav-link">Chronicles Story</a></li>
+                        <li><a href="#specialties" class="footer-nav-link">Quality Pillars</a></li>
+                        <li><a href="#gallery" class="footer-nav-link">Visual Strip</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-column-heading">Support</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="#contact" class="footer-nav-link">Contact Desk</a></li>
+                        <li><a href="#" class="footer-nav-link open-reservation-trigger">Table Booking</a></li>
+                        <li><a href="#" class="footer-nav-link">Wholesale Sourcing</a></li>
+                        <li><a href="#" class="footer-nav-link">Career Pipelines</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-column-heading">Mailing Dispatch</h4>
+                    <p style="font-size:0.9rem; opacity:0.7; margin-bottom:1.25rem;">Subscribe to receive micro-lot single-origin allocation drops instantly.</p>
+                    <div style="display:flex; gap:0.5rem;">
+                        <input type="email" placeholder="Email Sub" class="form-input-element" style="padding:0.6rem 1rem; font-size:0.85rem;">
+                        <button class="btn btn-solid" style="padding:0.6rem 1.25rem; font-size:0.85rem;" onclick="alert('Subscription payload processed successfully.')">Join</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom-bar">
+                <p>&copy; 2026 Cozy Cup Café. All Architectural Rights Handcrafted & Reserved Globally.</p>
+                <div class="footer-legal-links">
+                    <a href="#" class="footer-legal-link">Data Compliance Privacy</a>
+                    <a href="#" class="footer-legal-link">Lounge Terms of Operations</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        /**
+         * COZY CUP CAFÉ SYSTEM STATE MANAGEMENT ENGINE
+         * Single-Point structuralized truth registry for tracking application view states, 
+         * interactive asset pipelines, validation constants, and memory models.
+         */
+        const AppStateSystemStore = {
+            UIState: {
+                mobileMenuOpen: false,
+                navbarScrolled: false,
+                activeMenuCategory: 'all',
+                activeAboutTab: 'our-beans',
+                activeSpecModalId: null,
+                activeReservationModalOpen: false
+            },
+            DataPayloadStore: {
+                productSpecifications: {
+                    prod_latte: {
+                        title: "Signature Vanilla Latte",
+                        origin: "Direct-Trade Sidamo Region, Ethiopia Single-Origin",
+                        elevation: "1,950m - 2,100m Sea-Level Grade",
+                        processing: "Fully Washed, Sun Dried on Raised Beds",
+                        profile: "Velvety texture, delicate hints of jasmine blossom, sweet notes of organic caramelized cane sugars, authentic Madagascar vanilla pod finish.",
+                        allergens: "Contains Dairy (Alternative Oat/Almond processing matrix layers available upon dynamic processing requests)."
+                    },
+                    prod_cap: {
+                        title: "Artisanal Hazelnut Cappuccino",
+                        origin: "Huila Department Micro-Lots, Colombia Direct-Trade",
+                        elevation: "1,750m Sea Level Volcanic Topsoil",
+                        processing: "Natural Slow Honey Anaerobic Pulping",
+                        profile: "Intense dark chocolate mid-tonal structural layers, roasted Oregon hazelnut extract emulsion, capped with stable micro-textured heavy sweet foam armor.",
+                        allergens: "Contains Tree-Nuts (Hazelnut infusion derivatives), Dairy."
+                    },
+                    prod_brew: {
+                        title: "Kyoto Cold Brew Supreme",
+                        origin: "Mandheling Gayo Highlands Highland, Northern Sumatra",
+                        elevation: "1,400m Shaded Jungle Canopy Lots",
+                        processing: "Traditional Wet Hulled (Giling Basah)",
+                        profile: "Extremely low-acid heavy body execution, earthy cedar aromatic peaks, complex dark molasses and dense pipe tobacco finishing profiles.",
+                        allergens: "Zero structural allergens. Pure organic extraction distillate."
+                    },
+                    prod_crois: {
+                        title: "Flaky Pure Butter Croissant",
+                        origin: "Artisanal Bakery Cellar Sourced (Normandy Import Base)",
+                        elevation: "Not Applicable (Flour Extraction Processing)",
+                        processing: "72-Hour Controlled Cold Fermentation Lamination",
+                        profile: "Super-shattered crispy exterior crust crumbling into incredibly airy, moist honeycomb interior geometry reeking of rich sweet churned dairy fats.",
+                        allergens: "Contains Gluten, Eggs, Dairy Products."
+                    },
+                    prod_tart: {
+                        title: "Meyer Torched Lemon Tart",
+                        origin: "Pastry Kitchen Production Line (Ventura County Lemon Crops)",
+                        elevation: "Not Applicable",
+                        processing: "Blind Baked Sweet Pastry Assembly",
+                        profile: "Crisp architectural sugar pastry shell retaining intensely vibrant, highly emulsified Meyer lemon butter curd finished with torched structural peaks.",
+                        allergens: "Contains Dairy, Whole Egg Albumen, Wheat Flour Protein."
+                    },
+                    prod_nitro: {
+                        title: "Nitro Cascading Velvet Draught",
+                        origin: "Dual-Origin Blend (50% Ethiopian Sidamo / 50% Colombian Huila)",
+                        elevation: "Blended Micro-Lot Metrics Across Altitudes",
+                        processing: "Combined Natural/Washed Post-Harvest Methods",
+                        profile: "Creamy mouthfeel achieved via cryogenic nitrogen suspension micro-bubbles, rendering an un-sweetened stout texture reminiscent of milk chocolate cream.",
+                        allergens: "Zero allergens. Nitrogen suspension physics configuration."
+                    }
+                }
+            }
+        };
+
+        // Initialize Context Listeners once DOM elements complete structural initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            ApplicationCoreController.initializeInfrastructureSystems();
+        });
+
+        const ApplicationCoreController = {
+            
+            initializeInfrastructureSystems: function() {
+                this.setupNavigationControlMachinery();
+                this.setupMenuInteractiveFilteringEngines();
+                this.setupTabbedStoryNavigationSystems();
+                this.setupScrollTriggerIntersectionObservers();
+                this.setupVirtualParallaxMotionGraphics();
+                this.setupModalOverlayInteractionWindows();
+                this.setupEnterpriseFormValidationEngines();
+                this.setupCarouselIndicatorMapping();
+            },
+
+            /* ==========================================================================
+               1. MOBILE NAVIGATION WIREFRAME CONFIGURATION
+               ========================================================================== */
+            setupNavigationControlMachinery: function() {
+                const toggleBtn = document.getElementById('menuToggleHub');
+                const menuPanel = document.getElementById('navigationMenuHub');
+                const navLinks = document.querySelectorAll('.nav-link');
+                const navbarNode = document.querySelector('.navbar');
+
+                toggleBtn.addEventListener('click', () => {
+                    AppStateSystemStore.UIState.mobileMenuOpen = !AppStateSystemStore.UIState.mobileMenuOpen;
+                    toggleBtn.setAttribute('aria-expanded', AppStateSystemStore.UIState.mobileMenuOpen);
+                    menuPanel.classList.toggle('mobile-active', AppStateSystemStore.UIState.mobileMenuOpen);
+                    
+                    // Hamburger Vector Morph Transformations
+                    const bars = toggleBtn.querySelectorAll('span');
+                    if(AppStateSystemStore.UIState.mobileMenuOpen) {
+                        bars[0].style.transform = 'rotate(45deg) translate(6px, 5px)';
+                        bars[1].style.opacity = '0';
+                        bars[2].style.transform = 'rotate(-45deg) translate(6px, -5px)';
+                    } else {
+                        bars[0].style.transform = 'none';
+                        bars[1].style.opacity = '1';
+                        bars[2].style.transform = 'none';
+                    }
+                });
+
+                // Clear structural state panels upon active single-page destination anchors
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        if(AppStateSystemStore.UIState.mobileMenuOpen) {
+                            toggleBtn.click();
+                        }
+                    });
+                });
+
+                // Track sticky navigation background alpha threshold states
+                window.addEventListener('scroll', () => {
+                    const scrollOffset = window.scrollY;
+                    if(scrollOffset > 40 && !AppStateSystemStore.UIState.navbarScrolled) {
+                        AppStateSystemStore.UIState.navbarScrolled = true;
+                        navbarNode.classList.add('scrolled');
+                    } else if(scrollOffset <= 40 && AppStateSystemStore.UIState.navbarScrolled) {
+                        AppStateSystemStore.UIState.navbarScrolled = false;
+                        navbarNode.classList.remove('scrolled');
+                    }
+                });
+            },
+
+            /* ==========================================================================
+               2. DYNAMIC SORTING INTERACTIVE GRID FILTER ARCHITECTURE
+               ========================================================================== */
+            setupMenuInteractiveFilteringEngines: function() {
+                const filterButtons = document.querySelectorAll('.filter-btn');
+                const productCards = document.querySelectorAll('#interactiveMenuGridNode .menu-card');
+
+                filterButtons.forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const targetFilter = e.currentTarget.getAttribute('data-target-filter');
+                        
+                        // Sync system memory map tokens
+                        AppStateSystemStore.UIState.activeMenuCategory = targetFilter;
+                        
+                        filterButtons.forEach(btn => btn.classList.remove('active'));
+                        e.currentTarget.classList.add('active');
+
+                        productCards.forEach(card => {
+                            const cardCategory = card.getAttribute('data-product-category');
+                            
+                            // Matrix sorting condition checks
+                            if (targetFilter === 'all' || cardCategory === targetFilter) {
+                                card.style.display = 'flex';
+                                // Graceful animation entry triggers
+                                setTimeout(() => {
+                                    card.style.opacity = '1';
+                                    card.style.transform = 'translateY(0) scale(1)';
+                                }, 20);
+                            } else {
+                                card.style.opacity = '0';
+                                card.style.transform = 'scale(0.95) translateY(10px)';
+                                // Delay structural visibility extraction to permit css transition scaling routines
+                                setTimeout(() => {
+                                    card.style.display = 'none';
+                                }, 300);
+                            }
+                        });
+                    });
+                });
+            },
+
+            /* ==========================================================================
+               3. CHROMATIC TAB CONTROL ENGINE (ABOUT SECTION CHRONICLES)
+               ========================================================================== */
+            setupTabbedStoryNavigationSystems: function() {
+                const tabTriggers = document.querySelectorAll('.about-tab-trigger');
+                
+                tabTriggers.forEach(trigger => {
+                    trigger.addEventListener('click', (e) => {
+                        const targetPaneId = e.currentTarget.getAttribute('data-tab-target');
+                        
+                        AppStateSystemStore.UIState.activeAboutTab = targetPaneId;
+                        
+                        tabTriggers.forEach(trig => trig.classList.remove('active'));
+                        e.currentTarget.classList.add('active');
+
+                        const panes = document.querySelectorAll('.about-tab-pane');
+                        panes.forEach(pane => {
+                            if(pane.getAttribute('id') === targetPaneId) {
+                                pane.classList.add('active');
+                            } else {
+                                pane.classList.remove('active');
+                            }
+                        });
+                    });
+                });
+            },
+
+            /* ==========================================================================
+               4. HARDENED INTERSECTION OBSERVER ANIMATION INTERFACES
+               ========================================================================== */
+            setupScrollTriggerIntersectionObservers: function() {
+                const observedNodes = document.querySelectorAll('.fade-in-element');
+                
+                const configurationSettings = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -40px 0px'
+                };
+
+                const scrollObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if(entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            // Disengage observer monitoring to save CPU operational runtime threads
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, configurationSettings);
+
+                observedNodes.forEach(node => {
+                    scrollObserver.observe(node);
+                });
+            },
+
+            /* ==========================================================================
+               5. DEEP PARALLAX MOTION GRAPHICAL PHYSICS LAYER
+               ========================================================================== */
+            setupVirtualParallaxMotionGraphics: function() {
+                const parallaxImg = document.getElementById('heroVisualParallaxNode');
+                
+                if (!parallaxImg) return;
+
+                window.addEventListener('scroll', () => {
+                    const scrollDepth = window.scrollY;
+                    const viewingWindowWidth = window.innerWidth;
+                    
+                    // Disengage intensive scroll transformations on low-tier mobile hardware to prioritize battery refresh bounds
+                    if(viewingWindowWidth > 992) {
+                        // Matrix calculations computing translation delta downscales
+                        const calculatedYTranslation = scrollDepth * 0.15;
+                        parallaxImg.style.transform = `translateY(${calculatedYTranslation}px)`;
+                    }
+                });
+            },
+
+            /* ==========================================================================
+               6. COMPREHENSIVE OVERLAY TRIGGER WINDOW MACHINERY
+               ========================================================================== */
+            setupModalOverlayInteractionWindows: function() {
+                // Target Nodes Setup
+                const specModal = document.getElementById('productSpecificationOverlayModal');
+                const resModal = document.getElementById('tableReservationEngineOverlayModal');
+                const specTitle = document.getElementById('specModalTitleNode');
+                const specBody = document.getElementById('specModalDynamicBodyContent');
+
+                // Universal Open Handles Targeting Specification Modals
+                document.querySelectorAll('.detail-modal-trigger').forEach(trigger => {
+                    trigger.addEventListener('click', (e) => {
+                        const targetProductId = e.currentTarget.getAttribute('data-item-id');
+                        const lookupData = AppStateSystemStore.DataPayloadStore.productSpecifications[targetProductId];
+                        
+                        if(lookupData) {
+                            AppStateSystemStore.UIState.activeSpecModalId = targetProductId;
+                            
+                            // Inject semantic structural markup into content space zones
+                            specTitle.textContent = lookupData.title;
+                            specBody.innerHTML = `
+                                <div style="margin-bottom: 1.5rem; border-left: 3px solid var(--amber-gold); padding-left:1rem;">
+                                    <h4 style="color:var(--amber-gold); font-size:1rem; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:0.25rem;">Agricultural Origin Traceability</h4>
+                                    <p style="margin-bottom:0; font-size:1.05rem; font-weight:400;">${lookupData.origin}</p>
+                                </div>
+                                <div style="margin-bottom: 1.5rem; border-left: 3px solid var(--amber-gold); padding-left:1rem;">
+                                    <h4 style="color:var(--amber-gold); font-size:1rem; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:0.25rem;">Harvest Elevation Vector</h4>
+                                    <p style="margin-bottom:0; font-size:1.05rem; font-weight:400;">${lookupData.elevation}</p>
+                                </div>
+                                <div style="margin-bottom: 1.5rem; border-left: 3px solid var(--amber-gold); padding-left:1rem;">
+                                    <h4 style="color:var(--amber-gold); font-size:1rem; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:0.25rem;">Post-Harvest Processing Method</h4>
+                                    <p style="margin-bottom:0; font-size:1.05rem; font-weight:400;">${lookupData.processing}</p>
+                                </div>
+                                <div style="margin-bottom: 1.5rem; border-left: 3px solid var(--amber-gold); padding-left:1rem;">
+                                    <h4 style="color:var(--amber-gold); font-size:1rem; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:0.25rem;">Sensory Cupping Profile Notes</h4>
+                                    <p style="margin-bottom:0; font-size:1.05rem; font-weight:300; line-height:1.6;">${lookupData.profile}</p>
+                                </div>
+                                <div style="margin-bottom: 0; border-left: 3px solid #E53E3E; padding-left:1rem; background-color:rgba(229,62,62,0.05); padding-y:0.5rem; border-radius:0 4px 4px 0;">
+                                    <h4 style="color:#E53E3E; font-size:1rem; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:0.25rem;">Allergen Controls Matrix</h4>
+                                    <p style="margin-bottom:0; font-size:0.95rem; font-weight:400;">${lookupData.allergens}</p>
+                                </div>
+                            `;
+                            
+                            specModal.classList.add('modal-open');
+                            document.body.style.overflow = 'hidden'; // Restrict background viewport layout bleed
+                        }
+                    });
+                });
+
+                // Open Handles for Reservation Systems
+                document.querySelectorAll('.open-reservation-trigger').forEach(trigger => {
+                    trigger.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        AppStateSystemStore.UIState.activeReservationModalOpen = true;
+                        resModal.classList.add('modal-open');
+                        document.body.style.overflow = 'hidden';
+                    });
+                });
+
+                // Close Hooks logic handling dismissals across trigger selectors
+                document.getElementById('closeSpecModalTrigger').addEventListener('click', () => {
+                    specModal.classList.remove('modal-open');
+                    AppStateSystemStore.UIState.activeSpecModalId = null;
+                    if(!AppStateSystemStore.UIState.activeReservationModalOpen) document.body.style.overflow = '';
+                });
+
+                document.getElementById('closeReservationModalTrigger').addEventListener('click', () => {
+                    resModal.classList.remove('modal-open');
+                    AppStateSystemStore.UIState.activeReservationModalOpen = false;
+                    if(!AppStateSystemStore.UIState.activeSpecModalId) document.body.style.overflow = '';
+                });
+
+                // Close Modals dynamically if clicking structural backdrop masking space bounds
+                window.addEventListener('click', (e) => {
+                    if (e.target === specModal) document.getElementById('closeSpecModalTrigger').click();
+                    if (e.target === resModal) document.getElementById('closeReservationModalTrigger').click();
+                });
+            },
+
+            /* ==========================================================================
+               7. VALIDATION SUB-ENGINES FOR FORMS DATA VERIFICATION
+               ========================================================================== */
+            setupEnterpriseFormValidationEngines: function() {
+                // Form 1: Contact Messaging Delivery Validation System
+                const contactForm = document.getElementById('productionEnterpriseContactForm');
+                
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    let executionValidatedPassed = true;
+                    
+                    const nameInp = document.getElementById('contact_name_field');
+                    const emailInp = document.getElementById('contact_email_field');
+                    const msgInp = document.getElementById('contact_msg_field');
+
+                    // Name matching configuration parsing
+                    if(nameInp.value.trim().length < 2) {
+                        document.getElementById('error_contact_name').style.display = 'block';
+                        nameInp.style.borderColor = '#E53E3E';
+                        executionValidatedPassed = false;
+                    } else {
+                        document.getElementById('error_contact_name').style.display = 'none';
+                        nameInp.style.borderColor = 'rgba(216,154,28,0.4)';
+                    }
+
+                    // Email Regex Certification Logic Checks
+                    const targetEmailRegexToken = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if(!targetEmailRegexToken.test(emailInp.value.trim())) {
+                        document.getElementById('error_contact_email').style.display = 'block';
+                        emailInp.style.borderColor = '#E53E3E';
+                        executionValidatedPassed = false;
+                    } else {
+                        document.getElementById('error_contact_email').style.display = 'none';
+                        emailInp.style.borderColor = 'rgba(216,154,28,0.4)';
+                    }
+
+                    // Message Length Controls Bounds Check
+                    if(msgInp.value.trim().length < 15) {
+                        document.getElementById('error_contact_msg').style.display = 'block';
+                        msgInp.style.borderColor = '#E53E3E';
+                        executionValidatedPassed = false;
+                    } else {
+                        document.getElementById('error_contact_msg').style.display = 'none';
+                        msgInp.style.borderColor = 'rgba(216,154,28,0.4)';
+                    }
+
+                    // Process Mock Data pipeline transition states
+                    if(executionValidatedPassed) {
+                        const submitBtn = contactForm.querySelector('button[type="submit"]');
+                        const fallbackText = submitBtn.textContent;
+                        submitBtn.textContent = "Encrypting Content Streams...";
+                        submitBtn.disabled = true;
+
+                        setTimeout(() => {
+                            alert("Secure communication stream successfully dispatched to Cozy Cup servers. Reference Ticket Registry Token ID: " + Math.floor(Math.random() * 900000 + 100000));
+                            contactForm.reset();
+                            submitBtn.textContent = fallbackText;
+                            submitBtn.disabled = false;
+                        }, 1500);
+                    }
+                });
+
+                // Form 2: Spatial Table Reservation Logic Subroutine Checks
+                const resForm = document.getElementById('liveSpatialReservationSubmissionForm');
+                
+                resForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    let resValidationPassed = true;
+                    
+                    const dateInp = document.getElementById('res_target_calendar_date');
+                    const headcountInp = document.getElementById('res_headcount_inventory');
+
+                    if(!dateInp.value) {
+                        document.getElementById('error_res_date').style.display = 'block';
+                        dateInp.style.borderColor = '#E53E3E';
+                        resValidationPassed = false;
+                    } else {
+                        document.getElementById('error_res_date').style.display = 'none';
+                        dateInp.style.borderColor = 'rgba(216,154,28,0.4)';
+                    }
+
+                    const headcountVal = parseInt(headcountInp.value, 10);
+                    if(isNaN(headcountVal) || headcountVal < 1 || headcountVal > 12) {
+                        document.getElementById('error_res_headcount').style.display = 'block';
+                        headcountInp.style.borderColor = '#E53E3E';
+                        resValidationPassed = false;
+                    } else {
+                        document.getElementById('error_res_headcount').style.display = 'none';
+                        headcountInp.style.borderColor = 'rgba(216,154,28,0.4)';
+                    }
+
+                    if(resValidationPassed) {
+                        const reservationBtn = resForm.querySelector('button[type="submit"]');
+                        reservationBtn.textContent = "Allocating Spatial Inventories...";
+                        reservationBtn.disabled = true;
+
+                        setTimeout(() => {
+                            alert("Lounge space inventory locked. Your reservation confirmation signature code has been queued to your registered profile communications channels.");
+                            resForm.reset();
+                            reservationBtn.textContent = "Commit Spatial Reservation";
+                            reservationBtn.disabled = false;
+                            document.getElementById('closeReservationModalTrigger').click();
+                        }, 1500);
+                    }
+                });
+            },
+
+            /* ==========================================================================
+               8. ACCESSIBILITY SCROLL STRIP DOT TRACKER LINKAGE
+               ========================================================================== */
+            setupCarouselIndicatorMapping: function() {
+                const galleryContainer = document.getElementById('interactiveGalleryStripNode');
+                const dotsWrapper = document.getElementById('galleryDotControlsHub');
+                const itemsCount = galleryContainer.querySelectorAll('.gallery-item-node').length;
+
+                // Build structural tracking nodes dynamically based on asset count metrics arrays
+                for(let idx = 0; idx < itemsCount; idx++) {
+                    const dot = document.createElement('div');
+                    dot.classList.add('gallery-dot');
+                    if(idx === 0) dot.classList.add('active');
+                    dot.setAttribute('data-target-index', idx);
+                    dotsWrapper.appendChild(dot);
+
+                    // Add scroll click mappings handles to shift carousel focus positions
+                    dot.addEventListener('click', (e) => {
+                        const sliceIndex = parseInt(e.currentTarget.getAttribute('data-target-index'), 10);
+                        const elements = galleryContainer.querySelectorAll('.gallery-item-node');
+                        const singleShiftWidth = elements[0].offsetWidth + 32; // includes offset structural margin gap spaces
+                        
+                        galleryContainer.scrollTo({
+                            left: singleShiftWidth * sliceIndex,
+                            behavior: 'smooth'
+                        });
+                    });
+                }
+
+                // Sync active class assignments across scroll events executed natively by tracking horizontal offsets
+                galleryContainer.addEventListener('scroll', () => {
+                    const nodes = galleryContainer.querySelectorAll('.gallery-item-node');
+                    if(nodes.length === 0) return;
+                    const computedSingleWidth = nodes[0].offsetWidth + 32;
+                    const calculatedCurrentIndex = Math.round(galleryContainer.scrollLeft / computedSingleWidth);
+                    
+                    const dots = dotsWrapper.querySelectorAll('.gallery-dot');
+                    dots.forEach((dot, index) => {
+                        if(index === calculatedCurrentIndex) {
+                            dot.classList.add('active');
+                        } else {
+                            dot.classList.remove('active');
+                        }
+                    });
+                });
+            }
+        };
+    </script>
+</body>
+</html>
